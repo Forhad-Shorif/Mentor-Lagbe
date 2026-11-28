@@ -1,6 +1,7 @@
-import { LifeBuoy, Sparkles } from "lucide-react";
+import { ArrowLeft, LifeBuoy, Sparkles } from "lucide-react";
 import HelpCenterInteractive from "@/components/SheareHome/Footer/HelpCenterInteractive";
 import BackButton from "@/components/SheareUI/BackButton";
+import Link from "next/link";
 
 export default function HelpCenterPage() {
   return (
