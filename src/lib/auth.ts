@@ -4,16 +4,8 @@ import { mongodbAdapter } from "@better-auth/mongo-adapter"
 
 import dns from "node:dns"
 
-// Local dev e SRV lookup fail korchilo, tai Google DNS set kora hoy.
-// Production (Vercel/Render) e custom DNS block thakle Mongo connection fail kore,
-// tai shudhu development e set kora hoy.
-if (process.env.NODE_ENV !== "production") {
-  try {
-    dns.setServers(["8.8.8.8", "8.8.4.4"])
-  } catch {
-    // ignore — default DNS diyei cholbe
-  }
-}
+dns.setServers(["8.8.8.8", "8.8.4.4"])
+
 
 // .env: MONGODB_SECRET_URL_ID = MongoDB connection string
 const client = new MongoClient(`${process.env.MONGODB_SECRET_URL_ID}`)
